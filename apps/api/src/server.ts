@@ -1,6 +1,12 @@
 import express from "express";
+import { readFileSync } from "node:fs";
 import { setTimeout as sleep } from "node:timers/promises";
-import { drivers, ORDERS, queryDrivers, SORT_FIELDS, STATUSES } from "./drivers.js";
+import { cleanDrivers, type RawDriver } from "./clean.js";
+import { ORDERS, queryDrivers, SORT_FIELDS, STATUSES } from "./drivers.js";
+
+const file = new URL("../data/drivers.json", import.meta.url);
+const raw: RawDriver[] = JSON.parse(readFileSync(file, "utf8"));
+const drivers = cleanDrivers(raw);
 
 const app = express();
 

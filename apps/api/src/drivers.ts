@@ -1,5 +1,3 @@
-import { readFileSync } from "node:fs";
-
 export const STATUSES = ["active", "onboarding", "terminated"] as const;
 export type Status = (typeof STATUSES)[number];
 
@@ -7,15 +5,16 @@ export interface Driver {
   id: string;
   firstName: string;
   lastName: string;
-  phone: string;
+  phone: string | null;
   email: string | null;
   state: string | null;
   status: string;
-  hiredAt: string;
+  hiredAt: string | null;
   truckNumber: string | null;
-  yearsExperience: number;
-  cdlExpiresAt: string;
+  yearsExperience: number | null;
+  cdlExpiresAt: string | null;
   notes: string;
+  issues: string[];
 }
 
 // "name" sorts by last name, then first name.
@@ -46,17 +45,13 @@ export interface DriverQuery {
   order?: Order;
 }
 
-const file = new URL("../data/drivers.json", import.meta.url);
-
-export const drivers: Driver[] = JSON.parse(readFileSync(file, "utf8"));
-
 function matchesSearch(driver: Driver, search: string): boolean {
   const name = `${driver.firstName} ${driver.lastName}`.toLowerCase();
   if (name.includes(search.toLowerCase())) return true;
 
   // Compare digits only, so "2502749" finds "(250) 274-9779".
   const digits = search.replace(/\D/g, "");
-  return digits !== "" && driver.phone.replace(/\D/g, "").includes(digits);
+  return digits !== "" && (driver.phone ?? "").replace(/\D/g, "").includes(digits);
 }
 
 type SortValue = string | number | null;
