@@ -1,10 +1,15 @@
 import { Truck } from "lucide-react";
 import type { ReactNode } from "react";
 
-export function Layout({ title, children }: { title: string; children: ReactNode }) {
+interface Props {
+  title: string;
+  children: ReactNode;
+}
+
+export function Layout({ title, children }: Props) {
   return (
     <div className="flex h-screen text-gray-900">
-      <aside className="flex w-[76px] shrink-0 flex-col items-center gap-6 rounded-r-xl bg-gray-900 pt-8">
+      <aside className="flex w-[76px] shrink-0 flex-col items-center gap-6 rounded-r-2xl bg-gray-900 pt-8">
         <div className="flex size-8 items-center justify-center rounded-full bg-blue-600 text-sm font-extrabold text-white">
           HR
         </div>

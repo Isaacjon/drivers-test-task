@@ -1,13 +1,16 @@
 import { useDrivers } from "./api";
+import { DriverPanel } from "./components/DriverPanel";
 import { DriversTable } from "./components/DriversTable";
 import { Layout } from "./components/Layout";
 import { SearchInput } from "./components/SearchInput";
 import { StatusTabs } from "./components/StatusTabs";
 import { useDriverFilters } from "./hooks/useDriverFilters";
+import { useSelectedDriver } from "./hooks/useSelectedDriver";
 
 export function App() {
   const filters = useDriverFilters();
   const { data, error, isFetching, isPlaceholderData, refetch } = useDrivers(filters.query);
+  const { selectedId, select, close } = useSelectedDriver();
 
   let content;
   if (error) {
@@ -45,18 +48,30 @@ export function App() {
         order={filters.order}
         onSort={filters.toggleSort}
         dimmed={isPlaceholderData}
+        selectedId={selectedId}
+        onSelect={select}
       />
     );
   }
 
   return (
-    <Layout title="Drivers">
-      <StatusTabs value={filters.status} onChange={filters.setStatus} />
-      <div className="flex items-center justify-between">
-        <SearchInput value={filters.search} onChange={filters.setSearch} />
-        {data && <span className="text-sm text-gray-500">{data.length} found</span>}
-      </div>
-      {content}
-    </Layout>
+    <>
+      <Layout title="Drivers">
+        <StatusTabs value={filters.status} onChange={filters.setStatus} />
+        <div className="flex items-center justify-between">
+          <SearchInput value={filters.search} onChange={filters.setSearch} />
+          {data && <span className="text-sm text-gray-500">{data.length} found</span>}
+        </div>
+        {content}
+      </Layout>
+
+      {selectedId && (
+        <DriverPanel
+          id={selectedId}
+          initial={data?.find((driver) => driver.id === selectedId)}
+          onClose={close}
+        />
+      )}
+    </>
   );
 }
