@@ -2,12 +2,19 @@
   "name": "drivers",
   "private": true,
   "workspaces": [
-    "apps/*"
+    "apps/*",
+    "packages/*"
   ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w api\" \"npm run dev -w web\"",
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
   "engines": {
     "node": ">=22"
   },
   "devDependencies": {
+    "concurrently": "^10.1.0",
     "typescript": "~6.0.3"
   }
 }

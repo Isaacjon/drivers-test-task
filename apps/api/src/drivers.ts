@@ -1,21 +1,7 @@
+import type { Driver } from "@drivers/types";
+
 export const STATUSES = ["active", "onboarding", "terminated"] as const;
 export type Status = (typeof STATUSES)[number];
-
-export interface Driver {
-  id: string;
-  firstName: string;
-  lastName: string;
-  phone: string | null;
-  email: string | null;
-  state: string | null;
-  status: string;
-  hiredAt: string | null;
-  truckNumber: string | null;
-  yearsExperience: number | null;
-  cdlExpiresAt: string | null;
-  notes: string;
-  issues: string[];
-}
 
 // "name" sorts by last name, then first name.
 export const SORT_FIELDS = [

@@ -1,4 +1,5 @@
-import { STATUSES, type Driver, type Status } from "./drivers.js";
+import type { Driver } from "@drivers/types";
+import { STATUSES, type Status } from "./drivers.js";
 
 export interface RawDriver {
   id: string;
