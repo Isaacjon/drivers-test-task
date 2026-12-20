@@ -1,5 +1,5 @@
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import type { Driver } from "../../api/src/drivers";
+import type { Driver } from "@drivers/types";
 
 export type { Driver };
 
@@ -14,11 +14,7 @@ async function getJson<T>(url: string, signal: AbortSignal): Promise<T> {
 }
 
 export function useDrivers(filters: Record<string, string>) {
-  const query = new URLSearchParams();
-  for (const [key, value] of Object.entries(filters)) {
-    if (value) query.set(key, value);
-  }
-
+  const query = new URLSearchParams(Object.entries(filters).filter(([, value]) => value));
   return useQuery({
     queryKey: ["drivers", filters],
     queryFn: ({ signal }) => getJson<Driver[]>(`/api/drivers?${query}`, signal),
